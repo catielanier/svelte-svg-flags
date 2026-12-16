@@ -33,6 +33,7 @@ const usCodes = Object.freeze({
   nv: "Nevada",
   nh: "New Hampshire",
   nj: "New Jersey",
+  nm: "New Mexico",
   ny: "New York",
   nc: "North Carolina",
   nd: "North Dakota",
