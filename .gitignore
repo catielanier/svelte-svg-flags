@@ -40,3 +40,5 @@ Thumbs.db
 # Yarn PnP
 .pnp*
 
+src/lib/utils/flagAssets.ts
+*.tgz

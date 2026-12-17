@@ -1,11 +1,14 @@
 <script lang="ts">
   import countryCodes from "./utils/countryCodes.js";
+
   import {
     usCodes,
     canadaCodes,
     ukCodes,
     australiaCodes,
   } from "./utils/stateCodes.js";
+
+  import { flagAssets } from "./utils/flagAssets.js";
 
   interface Props {
     country: string;
@@ -14,18 +17,6 @@
   }
 
   let { country, state, width = 32 }: Props = $props();
-
-  const countryFlags = import.meta.glob<string>("./countries/*.svg", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  });
-
-  const stateFlags = import.meta.glob<string>("./states/**/*.svg", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  });
 
   const subdivisionMaps: Readonly<
     Record<string, Readonly<Record<string, string | undefined>>>
@@ -36,17 +27,19 @@
     au: australiaCodes,
   };
 
-  const normalizedCountry = $derived(country.trim().toLowerCase());
+  const normalizedCountry = $derived(
+    typeof country === "string" ? country.trim().toLowerCase() : "",
+  );
 
   const countryObject = $derived(
     countryCodes.find(
       ({ alpha2, alpha3 }) =>
-        alpha2.toLowerCase() === normalizedCountry ||
-        alpha3.toLowerCase() === normalizedCountry,
+        alpha2.trim().toLowerCase() === normalizedCountry ||
+        alpha3.trim().toLowerCase() === normalizedCountry,
     ),
   );
 
-  const countryCode = $derived(countryObject?.alpha2.toLowerCase());
+  const countryCode = $derived(countryObject?.alpha2.trim().toLowerCase());
 
   const stateCode = $derived.by(() => {
     if (!state || !countryCode) {
@@ -92,14 +85,13 @@
         return undefined;
       }
 
-      return stateFlags[`./states/${countryCode}/${stateCode}.svg`];
+      return flagAssets[`states/${countryCode}/${stateCode}.svg`];
     }
 
-    return countryFlags[`./countries/${countryCode}.svg`];
+    return flagAssets[`countries/${countryCode}.svg`];
   });
 </script>
 
 {#if countryObject && flagUrl}
   <img src={flagUrl} {width} alt={stateName ?? countryObject.name} />
 {/if}
-
